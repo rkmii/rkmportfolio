@@ -381,10 +381,14 @@
     });
   });
 
-  /* scroll hint: shows at the top, hides once the visitor starts scrolling */
+  /* scroll hint: stays on screen until the visitor reaches the bottom of the page */
   const more = document.getElementById('more');
-  const updateMore = () => more.classList.toggle('gone', window.scrollY > 80);
+  const updateMore = () => {
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60;
+    more.classList.toggle('gone', atBottom);
+  };
   window.addEventListener('scroll', updateMore, {passive:true});
+  window.addEventListener('resize', updateMore);
   updateMore();
   document.getElementById('moreBtn').addEventListener('click', () => window.scrollBy({top: window.innerHeight * 0.8, behavior: 'smooth'}));
 
