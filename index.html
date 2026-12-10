@@ -118,12 +118,37 @@
   .rv{opacity:0;transform:translateY(14px);transition:opacity .8s cubic-bezier(.22,.8,.3,1),transform .8s cubic-bezier(.22,.8,.3,1)}
   .rv.shown{opacity:1;transform:none}
 
-  /* footer */
-  footer{text-align:center;padding:12px 24px 72px}
-  .cta{font-size:.92rem;color:var(--muted)}
-  .cta a{color:var(--white);font-weight:500;white-space:nowrap;transition:color .2s}
-  .cta a:hover{color:var(--purple-2)}
-  .icons{display:flex;justify-content:center;gap:28px;margin-top:26px}
+  /* discord pill at the top */
+  .dc-top{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:7px 14px 7px 12px;border-radius:999px;
+    border:1px solid transparent;font-size:.86rem;color:var(--muted);
+    opacity:0;animation:in .7s 1.17s cubic-bezier(.22,.8,.3,1) forwards;transition:border-color .2s ease,background .2s ease}
+  .dc-top img{width:17px;height:17px;display:block;opacity:.8}
+  .dc-top .u{color:var(--white);font-weight:500}
+  .dc-top .lbl{font-size:.72rem;color:var(--dim);transition:color .2s ease}
+  .dc-top:hover{border-color:var(--line);background:rgba(255,255,255,.03)}
+  .dc-top:hover .lbl{color:var(--muted)}
+  .dc-top.done .lbl{color:var(--purple-2)}
+
+  /* contact */
+  footer{padding:12px 0 72px}
+  .contact{text-align:center;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.015);padding:56px 28px 52px}
+  .contact h3{font-size:1.7rem;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+  .c-sub{color:var(--muted);font-size:.96rem;margin:10px auto 30px;max-width:420px}
+  .dc-card{display:inline-flex;align-items:center;gap:14px;padding:12px 24px 12px 16px;border-radius:14px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:left}
+  .dc-card img{width:30px;height:30px;display:block}
+  .dc-k{display:block;font-size:.66rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+  .dc-user{display:block;font-size:1.2rem;font-weight:600;color:var(--white);line-height:1.3}
+  .c-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:10px;
+    font-size:.9rem;font-weight:500;text-align:center;transition:background .2s ease,border-color .2s ease,transform .2s ease,color .2s ease}
+  .btn svg{width:15px;height:15px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .btn-ghost{border:1px solid var(--line-2);color:var(--white)}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.04)}
+  .btn-ghost.done{border-color:var(--purple-2);color:var(--purple-2)}
+  .btn-main{background:var(--purple);color:#fff;border:1px solid var(--purple)}
+  .btn-main:hover{background:var(--purple-2);border-color:var(--purple-2);transform:translateY(-1px)}
+  .icons{display:flex;justify-content:center;gap:28px;margin-top:40px}
   .icons img{width:22px;height:22px;display:block;opacity:.55;transition:opacity .2s ease,transform .2s ease}
   .icons a:hover img{opacity:1;transform:translateY(-2px)}
 
@@ -156,6 +181,10 @@
     .theater{padding:12px}
     .t-meta{flex-direction:column;gap:4px}
     .t-title{white-space:normal}
+    .contact{padding:44px 20px 40px}
+    .contact h3{font-size:1.45rem}
+    .c-actions{flex-direction:column;align-items:center}
+    .c-actions .btn{width:100%;max-width:280px}
   }
 </style>
 </head>
@@ -175,6 +204,9 @@
       <span class="chip-txt"><span class="chip-name">IssaMeZany</span><span class="chip-subs">194K subscribers</span></span>
     </a>
   </div>
+  <button class="dc-top copy-dc" type="button" aria-label="Copy Discord username rkmii">
+    <img src="icon-discord.png" alt=""><span class="u">rkmii</span><span class="lbl" data-copy="copy" data-done="copied">copy</span>
+  </button>
 </header>
 
 <main class="wrap">
@@ -190,10 +222,10 @@
   <section class="sec rv" aria-labelledby="s-story">
     <h2 class="label" id="s-story">Story driven</h2>
     <div class="grid">
-      <button class="vid wide" data-id="H62Lj3CpydA"></button>
+      <button class="vid wide" data-id="lGMXh4dhRbo"></button>
+      <button class="vid" data-id="H62Lj3CpydA"></button>
       <button class="vid" data-id="GWd_p8KBye8"></button>
       <button class="vid" data-id="DrMe-A-6H4E"></button>
-      <button class="vid" data-id="lGMXh4dhRbo"></button>
       <button class="vid" data-id="RSWjKdj1qMA"></button>
     </div>
   </section>
@@ -208,15 +240,30 @@
 
 </main>
 
-<footer class="rv">
-  <p class="cta">Want your videos edited? <a href="https://discord.com/invite/yYECpQkXUQ" target="_blank" rel="noopener">Reach out on Discord →</a></p>
-  <nav class="icons" aria-label="rkm's links">
-    <a href="https://discord.com/invite/yYECpQkXUQ" target="_blank" rel="noopener" aria-label="Discord"><img src="icon-discord.png" alt="Discord"></a>
-    <a href="https://www.tiktok.com/@rkmii" target="_blank" rel="noopener" aria-label="TikTok"><img src="icon-tiktok.png" alt="TikTok"></a>
-    <a href="https://www.youtube.com/@rkmrust" target="_blank" rel="noopener" aria-label="YouTube"><img src="icon-youtube.png" alt="YouTube"></a>
-    <a href="https://www.twitch.tv/rkmrust" target="_blank" rel="noopener" aria-label="Twitch"><img src="icon-twitch.png" alt="Twitch"></a>
-  </nav>
+<footer class="rv" id="contact">
+  <div class="wrap">
+    <h2 class="label">Contact</h2>
+    <div class="contact">
+      <h3>Let's work together</h3>
+      <p class="c-sub">Need an editor for your videos? Add me on Discord and send me a message.</p>
+      <div class="dc-card">
+        <img src="icon-discord.png" alt="">
+        <div><span class="dc-k">Discord</span><span class="dc-user">rkmii</span></div>
+      </div>
+      <div class="c-actions">
+        <button class="btn btn-ghost copy-dc" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="lbl" data-copy="Copy username" data-done="Copied">Copy username</span></button>
+        <a class="btn btn-main" id="dcLink" href="https://discord.com/invite/yYECpQkXUQ" target="_blank" rel="noopener">Join my Discord</a>
+      </div>
+    </div>
+    <nav class="icons" aria-label="rkm's links">
+      <a href="https://discord.com/invite/yYECpQkXUQ" target="_blank" rel="noopener" aria-label="Discord"><img src="icon-discord.png" alt="Discord"></a>
+      <a href="https://www.tiktok.com/@rkmii" target="_blank" rel="noopener" aria-label="TikTok"><img src="icon-tiktok.png" alt="TikTok"></a>
+      <a href="https://www.youtube.com/@rkmrust" target="_blank" rel="noopener" aria-label="YouTube"><img src="icon-youtube.png" alt="YouTube"></a>
+      <a href="https://www.twitch.tv/rkmrust" target="_blank" rel="noopener" aria-label="Twitch"><img src="icon-twitch.png" alt="Twitch"></a>
+    </nav>
+  </div>
 </footer>
+<p class="sr" id="liveMsg" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
 
 <div class="theater" id="theater" role="dialog" aria-modal="true" aria-label="Video player">
   <button class="close" id="closeBtn" aria-label="Close video"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -306,6 +353,34 @@
   closeBtn.addEventListener('click', closeVideo);
   theater.addEventListener('click', e => { if (e.target === theater) closeVideo(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && theater.classList.contains('open')) closeVideo(); });
+
+  /* discord: copy username, and open your profile once a user ID is set */
+  const DISCORD_USER = 'rkmii';
+  const DISCORD_ID = ''; /* paste your numeric Discord user ID here to make the button open your profile */
+  const dcLink = document.getElementById('dcLink');
+  if (DISCORD_ID) { dcLink.href = 'https://discord.com/users/' + DISCORD_ID; dcLink.textContent = 'Add me on Discord'; }
+
+  async function copyText(t){
+    try { await navigator.clipboard.writeText(t); return true; }
+    catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+      ta.remove(); return ok;
+    }
+  }
+  document.querySelectorAll('.copy-dc').forEach(btn => {
+    const lbl = btn.querySelector('.lbl');
+    btn.addEventListener('click', async () => {
+      if (!(await copyText(DISCORD_USER))) return;
+      btn.classList.add('done');
+      lbl.textContent = lbl.dataset.done;
+      document.getElementById('liveMsg').textContent = 'Discord username copied';
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { btn.classList.remove('done'); lbl.textContent = lbl.dataset.copy; }, 1800);
+    });
+  });
 
   /* reveal sections after the intro, then on scroll */
   const introEnd = performance.now() + 1150;
